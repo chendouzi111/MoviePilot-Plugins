@@ -4,7 +4,7 @@
     "description": "基础版：只填网关域名即可自动识别独立网关或插件版网关，端到端加密连接 Relay Gateway，提供绑定/网关查询/微信登录/多用户绑定/定时签到；独立插件 ID，可与网关版同机共存。",
     "labels": "工具,微信,中转",
     "version": "1.1.8",
-    "icon": "agenttrustrelay.png",
+    "icon": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-relay/main/plugins.v3/agenttrustrelaystd/agenttrustrelay.png",
     "author": "chendouzi",
     "level": 1,
     "system_version": ">=3.0.0",
@@ -15,15 +15,17 @@
       "v1.1.5": "同步标准版 1.1.5：连接器上报 plugin_id",
       "v1.1.4": "独立插件 ID AgentTrustRelayStd，供与全能版同机共存；连接器上报 plugin_id 供小程序选择接口路径"
     },
-    "release": true,
-    "plugin_readme": "https://raw.githubusercontent.com/chendouzi111/MoviePilot-Plugins/main/plugins.v3/agenttrustrelaystd/README.md"
+    "plugin_readme": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-relay/main/plugins.v3/agenttrustrelaystd/README.md",
+    "repo": "https://github.com/chendouzi111/moviepilot-agenttrust-relay",
+    "project_url": "https://github.com/chendouzi111/moviepilot-agenttrust-relay",
+    "release": true
   },
   "AgentTrustRelay": {
     "name": "微信互联网关版",
     "description": "网关版：插件内置 Relay Gateway，自动配置阿里云 ESA/DDNS 回源并监测 IPv6，无需独立网关服务器",
     "labels": "工具,微信,中转",
     "version": "2.2.4",
-    "icon": "agenttrustrelay.png",
+    "icon": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-relay-allinone/main/plugins.v3/agenttrustrelay/agenttrustrelay.png",
     "author": "chendouzi",
     "level": 1,
     "system_version": ">=3.0.0",
@@ -42,7 +44,9 @@
       "v0.2.0": "绑定二维码每次随机生成确认安全码；Gateway 侧 confirm_code",
       "v0.1.0": "初始版本：端到端加密（NaCl box）WSS 连接器、微信扫码配对、本地 API/SSE 转发"
     },
-    "release": true,
-    "plugin_readme": "https://raw.githubusercontent.com/chendouzi111/MoviePilot-Plugins/main/plugins.v3/agenttrustrelay/README.md"
+    "plugin_readme": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-relay-allinone/main/plugins.v3/agenttrustrelay/README.md",
+    "repo": "https://github.com/chendouzi111/moviepilot-agenttrust-relay-allinone",
+    "project_url": "https://github.com/chendouzi111/moviepilot-agenttrust-relay-allinone",
+    "release": true
   }
 }
