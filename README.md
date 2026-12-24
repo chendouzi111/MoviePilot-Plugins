@@ -16,3 +16,4 @@ https://github.com/chendouzi111/MoviePilot-Plugins
 源码、部署文档与 Gateway 代码均在各自的插件项目仓库中，可独立 `git clone` / `git pull`；本仓库只保留索引文件和 Release 安装包。
 
 配套小程序：**MP小程序公共版** → https://github.com/chendouzi111/mp-miniapp-public
+| `OpenCodeFreeProxy` | OpenCode 免费模型中转 | https://github.com/chendouzi111/moviepilot-opencode-free-proxy |
