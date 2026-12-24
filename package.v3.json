@@ -47,7 +47,8 @@
     },
     "plugin_readme": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-relay-allinone/main/plugins.v3/agenttrustrelay/README.md",
     "repo": "https://github.com/chendouzi111/moviepilot-agenttrust-relay-allinone",
-    "project_url": "https://github.com/chendouzi111/moviepilot-agenttrust-relay-allinone"
+    "project_url": "https://github.com/chendouzi111/moviepilot-agenttrust-relay-allinone",
+    "release": true
   },
   "OpenCodeFreeProxy": {
     "name": "免费模型中转",
