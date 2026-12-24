@@ -3,12 +3,13 @@
     "name": "微信互联基础版",
     "description": "基础版：只填网关域名即可自动识别独立网关或插件版网关，端到端加密连接 Relay Gateway，提供绑定/网关查询/微信登录/多用户绑定/定时签到；独立插件 ID，可与网关版同机共存。",
     "labels": "工具,微信,中转",
-    "version": "1.1.8",
+    "version": "1.2.0",
     "icon": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-relay/main/plugins.v3/agenttrustrelaystd/agenttrustrelay.png",
     "author": "chendouzi",
     "level": 1,
     "system_version": ">=3.0.0",
     "history": {
+      "v1.2.0": "移除 Hub 旧 openid 数据迁移相关调用",
       "v1.1.8": "改名微信互联基础版；网关地址只需填域名，自动识别独立网关/插件版网关",
       "v1.1.7": "优化插件包体积（移除冗余站点规则文件）",
       "v1.1.6": "同步 1.1.6：订阅次数上限 200，绑定安全码回传",
@@ -22,14 +23,15 @@
   },
   "AgentTrustRelay": {
     "name": "微信互联网关版",
-    "description": "网关版：插件内置 Relay Gateway，自动配置阿里云 ESA/DDNS 回源并监测 IPv6，无需独立网关服务器",
+    "description": "网关版：插件内置 Relay Gateway（可开关）、阿里云 ESA/DDNS 自动配置与免费 SSL（可开关，默认关闭）；同时提供授信/通知/微信推送/站点/插件/系统管理等全部小程序能力。",
     "labels": "工具,微信,中转",
-    "version": "2.3.2",
-    "icon": "agenttrustrelay.png",
+    "version": "2.4.0",
+    "icon": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-relay-allinone/main/plugins.v3/agenttrustrelay/agenttrustrelay.png",
     "author": "chendouzi",
     "level": 1,
     "system_version": ">=3.0.0",
     "history": {
+      "v2.4.0": "移除 Hub 旧 openid 迁移功能；新增 ESA 自动配置开关（默认关闭，关闭时隐藏全部 ESA 内容）；新增内嵌网关服务开关（开启自动使用本插件服务地址，关闭可自由填写外部网关地址，与标准版一致；Hub 随网关开关）",
       "v2.3.2": "ESA CNAME 接入站点自动维护阿里云 DNS CNAME 记录（DDNS/回源域名），无需手动添加",
       "v2.3.1": "卸载时彻底删除本地证书文件与证书数据行（含清空旧数据）",
       "v2.3.0": "自动申请/续签阿里云 ESA 免费 SSL 证书并保存证书公钥到本地；插件页新增证书状态卡片与手动续签按钮；证书到期前按设定天数自动续签；卸载插件时自动删除本地证书",
@@ -72,24 +74,45 @@
     "release": true
   },
   "AgentTrust": {
-    "name": "智能体授信",
-    "description": "管理可使用智能体的授信用户名单、微信订阅消息推送，并提供站点状态/签到/保号查询/插件管理/系统状态等小程序功能（站点与系统管理仅管理员）。",
-    "labels": "用户,权限,智能体",
-    "version": "1.5.0",
-    "icon": "agenttrust.png",
+    "name": "微信直连标准版",
+    "description": "MP小程序直连版配套插件：授信用户名单、微信订阅消息推送，提供站点状态/签到/保号、插件管理、系统状态等接口服务。",
+    "labels": "工具,微信,直连",
+    "version": "2.0.0",
+    "icon": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust/main/plugins.v3/agenttrust/agenttrust.png",
     "author": "chendouzi",
     "level": 1,
     "system_version": ">=3.0.0",
     "history": {
-      "v1.0.0": "初始版本：授信用户名单配置、详情页与查询接口",
-      "v1.1.0": "新增按登录用户查询通知（订阅、下载开始、入库完成）接口，供小程序展示进度消息",
-      "v1.2.0": "新增微信订阅消息推送：绑定 openid、上报授权次数、后台扫描 outbox 推送（订阅成功/开始下载/入库完成）",
-      "v1.3.0": "新增站点管理接口（仅管理员）：站点状态与用户数据、站点签到、站点刷新（连接测试+用户数据）、GitHub 网络检测",
-      "v1.3.1": "保号查询改为复用 PT 站点保号状态插件的规则与快照，返回保号等级要求、当前数据与缺口",
-      "v1.4.0": "新增插件管理（已安装插件列表 / 启用停用 / 重载）与系统状态摘要接口（仅管理员）",
+      "v2.0.0": "改名微信直连标准版；为 MP小程序直连版提供授信/通知/微信推送/站点状态/签到/保号/插件管理/系统状态等接口服务",
+      "v1.5.0": "自给自足：内置 PT 站点保号状态规则（不依赖 PTDepilerMp 插件）；站点签到优先复用已加载的 PT站点签到 实例、否则本地自建实例直接执行；保号结果首次无缓存时自动用站点快照即时计算",
       "v1.4.1": "系统状态接口并发拉取；整体自查调优",
-      "v1.5.0": "自给自足：内置 PT 站点保号状态规则（不依赖 PTDepilerMp 插件）；站点签到优先复用已加载的 PT站点签到 实例、否则本地自建实例直接执行；保号结果首次无缓存时自动用站点快照即时计算"
+      "v1.4.0": "新增插件管理（已安装插件列表 / 启用停用 / 重载）与系统状态摘要接口（仅管理员）",
+      "v1.3.1": "保号查询改为复用 PT 站点保号状态插件的规则与快照，返回保号等级要求、当前数据与缺口",
+      "v1.3.0": "新增站点管理接口（仅管理员）：站点状态与用户数据、站点签到、站点刷新（连接测试+用户数据）、GitHub 网络检测",
+      "v1.2.0": "新增微信订阅消息推送：绑定 openid、上报授权次数、后台扫描 outbox 推送（订阅成功/开始下载/入库完成）",
+      "v1.1.0": "新增按登录用户查询通知（订阅、下载开始、入库完成）接口，供小程序展示进度消息",
+      "v1.0.0": "初始版本：授信用户名单配置、详情页与查询接口"
     },
+    "release": true,
+    "plugin_readme": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust/main/plugins.v3/agenttrust/README.md",
+    "repo": "https://github.com/chendouzi111/moviepilot-agenttrust",
+    "project_url": "https://github.com/chendouzi111/moviepilot-agenttrust"
+  },
+  "AgentTrustGateway": {
+    "name": "微信直连网关版",
+    "description": "直连网关版：在微信直连标准版基础上增加阿里云 ESA 自动配置、回源/CNAME 维护与免费 SSL 证书自动申请/续签；为 MP小程序直连版提供全部接口服务。",
+    "labels": "工具,微信,网关",
+    "version": "1.0.0",
+    "icon": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-gateway/main/plugins.v3/agenttrustgateway/agenttrust.png",
+    "author": "chendouzi",
+    "level": 1,
+    "system_version": ">=3.0.0",
+    "history": {
+      "v1.0.0": "初始版本：微信直连网关版，在微信直连标准版基础上增加阿里云 ESA 自动配置、回源/CNAME 维护与免费 SSL 证书"
+    },
+    "plugin_readme": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-gateway/main/plugins.v3/agenttrustgateway/README.md",
+    "repo": "https://github.com/chendouzi111/moviepilot-agenttrust-gateway",
+    "project_url": "https://github.com/chendouzi111/moviepilot-agenttrust-gateway",
     "release": true
   }
 }
