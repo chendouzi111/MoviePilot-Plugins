@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="AgentTrustRelay 微信互联中转" width="100%">
+  <img src="assets/banner.svg" alt="AgentTrustRelay 微信互联" width="100%">
 </p>
 
-<h1 align="center">AgentTrustRelay · 微信互联中转</h1>
+<h1 align="center">AgentTrustRelay · 微信互联</h1>
 
 <p align="center">
   MoviePilot v3 插件 + Relay Gateway：端到端加密中转，普通用户无公网 IP / 无域名也能用小程序访问家里的 MoviePilot
@@ -20,14 +20,14 @@
   <a href="#部署-gateway">部署 Gateway</a> ·
   <a href="#隐私与安全">隐私与安全</a> ·
   <a href="docs/deploy.md">部署指南</a> ·
-  <a href="https://github.com/chendouzi111/moviepilot-relay-miniapp">共享小程序仓库 ↗</a>
+  <a href="https://github.com/chendouzi111/mp-miniapp-public">MP小程序公共版仓库 ↗</a>
 </p>
 
 ---
 
 ## 这是什么
 
-**AgentTrustRelayStd（微信互联中转·标准版）** 是共享版微信小程序 [moviepilot-relay-miniapp](https://github.com/chendouzi111/moviepilot-relay-miniapp) 的配套 MoviePilot v3 插件，同时本仓库包含云端 **Relay Gateway** 源码。
+**AgentTrustRelayStd（微信互联基础版）** 是MP小程序公共版 [mp-miniapp-public](https://github.com/chendouzi111/mp-miniapp-public) 的配套 MoviePilot v3 插件，同时本仓库包含云端 **Relay Gateway** 源码。
 
 - **NAS 不需要公网 IP / 域名 / 内网穿透**：插件主动向 Gateway 建立出站 WSS 长连接。
 - **普通用户不需要公网 IP / 域名**：用户只访问 Gateway（HTTPS），由 Gateway 把加密请求经 WSS 转发给 NAS。
@@ -42,7 +42,7 @@
 ```text
 ┌──────────────┐   HTTPS（密文）   ┌──────────────────┐   WSS 出站长连接（密文）   ┌────────────────────┐
 │  微信小程序   │ ───────────────▶ │  Relay Gateway   │ ◀──────────────────────── │  NAS：AgentTrustRelayStd │
-│ （共享版）    │ ◀─────────────── │ （公网服务器）    │ ────────────────────────▶ │  （本仓库插件）       │
+│ （公共版）    │ ◀─────────────── │ （公网服务器）    │ ────────────────────────▶ │  （本仓库插件）       │
 └──────────────┘  流式 NDJSON 分块  └──────────────────┘                           └─────────┬──────────┘
                                                                                              │ 127.0.0.1:3000
                                                                                              ▼
@@ -53,7 +53,7 @@
 
 - **Gateway**（`gateway/`）：FastAPI + SQLite 盲中转，只保存站点/设备公钥、openid、会话 token hash 等元数据。
 - **插件**（`plugins.v3/agenttrustrelaystd/`）：出站 WSS 连接器 + 配对 + 全部管理 API。
-- **小程序**：见 [moviepilot-relay-miniapp](https://github.com/chendouzi111/moviepilot-relay-miniapp)。
+- **小程序**：见 [mp-miniapp-public](https://github.com/chendouzi111/mp-miniapp-public)。
 
 ## 功能特性
 
@@ -81,8 +81,8 @@
 
 | 插件 ID | 名称 | 说明 |
 | --- | --- | --- |
-| `AgentTrustRelayStd` | 微信互联中转（标准版） | 连接外部 Relay Gateway |
-| `AgentTrustRelay` | 微信互联中转（全能版） | 插件内置 Relay Gateway、阿里云 ESA/DDNS 自动回源 |
+| `AgentTrustRelayStd` | 微信互联基础版 | 连接外部 Relay Gateway |
+| `AgentTrustRelay` | 微信互联网关版 | 插件内置 Relay Gateway、阿里云 ESA/DDNS 自动回源 |
 
 在 MoviePilot「插件市场」添加本仓库地址：
 
@@ -111,12 +111,12 @@ curl -X GET "http://127.0.0.1:3000/api/v1/plugin/install/AgentTrustRelayStd?forc
 
 ### 4. 配置
 
-在 MoviePilot 插件页「微信互联中转」填写：
+在 MoviePilot 插件页「微信互联基础版」填写：
 
 | 配置项 | 说明 |
 | --- | --- |
 | `enabled` | 启用插件 |
-| `gateway_url` | `wss://relay.example.com/api/relay/connector/ws` |
+| `gateway_url` | `relay.example.com`（只填域名即可，自动识别独立网关/插件版网关） |
 | `site_name` | 站点显示名称（如 `我家的 NAS`） |
 | `trusted_users` | 可使用智能体的普通用户名单（管理员默认可用） |
 
@@ -124,7 +124,7 @@ curl -X GET "http://127.0.0.1:3000/api/v1/plugin/install/AgentTrustRelayStd?forc
 
 保存后插件页显示「Gateway 连接：已连接」和绑定二维码。
 
-> 共享版只需要本插件；`AgentTrust`、`PTSiteSignIn`、`PTDepilerMp` 可以停用。
+> 公共版只需要本插件；`AgentTrust`、`PTSiteSignIn`、`PTDepilerMp` 可以停用。
 
 ## 部署 Gateway
 
@@ -195,7 +195,7 @@ docker pull ghcr.io/chendouzi111/relay-gateway:latest
 
 ## 相关仓库
 
-- 共享版小程序：[chendouzi111/moviepilot-relay-miniapp](https://github.com/chendouzi111/moviepilot-relay-miniapp)
+- MP小程序公共版：[chendouzi111/moviepilot-relay-miniapp](https://github.com/chendouzi111/mp-miniapp-public)
 - 已停更的直连版插件：[chendouzi111/moviepilot-agenttrust](https://github.com/chendouzi111/moviepilot-agenttrust)
 - 已停更的直连版小程序：[chendouzi111/moviepilot-agent-miniapp](https://github.com/chendouzi111/moviepilot-agent-miniapp)
 
@@ -209,4 +209,4 @@ docker pull ghcr.io/chendouzi111/relay-gateway:latest
 多个网关共享同一个小程序时，可启用 Hub 模式：AppID/AppSecret 只保存在 Hub，网关通过 `gateway_id + gateway_secret` 调 Hub 换取网关专属用户标识 `uid`，订阅消息配额和发送也由 Hub 统一管理。未开启时保持原有单机模式。
 
 - Hub 仓库：https://github.com/chendouzi111/moviepilot-agenttrust-hub
-- 标准版在网关管理页填写 Hub 地址、Gateway ID、Gateway Secret；全能版在插件配置中填写。
+- 基础版在网关管理页填写 Hub 地址、Gateway ID、Gateway Secret；网关版在插件配置中填写。
