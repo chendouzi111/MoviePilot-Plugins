@@ -5,7 +5,7 @@
 | 插件 | 版本 | 定位 |
 | --- | --- | --- |
 | AgentTrustRelay | 2.5.0 | 微信互联网关版（MP小程序公共版）：内置网关可开关 + ESA 可开关（默认关）+ 内置独立签到引擎 |
-| AgentTrustRelayStd | 1.3.0 | 微信互联基础版（MP小程序公共版）：外部 Relay Gateway + 内置独立签到引擎 |
+| AgentTrustRelayStd | 1.3.1 | 微信互联标准版（MP小程序公共版）：外部 Relay Gateway + 内置独立签到引擎 |
 | AgentTrust | 2.2.0 | 微信直连标准版（MP小程序直连版）：直连接口服务 + 定时自动站点签到 + 内置独立签到引擎 |
 | AgentTrustGateway | 1.2.0 | 微信直连网关版（MP小程序直连版）：直连 + ESA 可开关（默认关）+ 定时自动站点签到 + 内置独立签到引擎 |
 | OpenCodeFreeProxy | 2.0.1 | 免费模型中转（本机 8787） |
