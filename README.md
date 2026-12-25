@@ -8,8 +8,8 @@
 | --- | --- | --- | --- | --- | --- |
 | `AgentTrustRelay` | 微信互联网关版 | 2.4.0 | MP小程序公共版 | 内置 Relay Gateway（可开关）+ 可选 ESA 自动配置/证书（开关默认关）+ 全部小程序能力 | https://github.com/chendouzi111/moviepilot-agenttrust-relay-allinone |
 | `AgentTrustRelayStd` | 微信互联基础版 | 1.2.0 | MP小程序公共版 | 出站 WSS 连接外部 Relay Gateway + 全部小程序能力 | https://github.com/chendouzi111/moviepilot-agenttrust-relay |
-| `AgentTrust` | 微信直连标准版 | 2.0.0 | MP小程序直连版 | 直连小程序：授信/通知/微信推送/站点/插件/系统接口服务 | https://github.com/chendouzi111/moviepilot-agenttrust |
-| `AgentTrustGateway` | 微信直连网关版 | 1.0.0 | MP小程序直连版 | 直连标准版 + 阿里云 ESA 自动配置/免费 SSL 证书 | https://github.com/chendouzi111/moviepilot-agenttrust-gateway |
+| `AgentTrust` | 微信直连标准版 | 2.1.0 | MP小程序直连版 | 直连小程序：授信/通知/微信推送/站点/插件/系统接口服务；支持定时自动站点签到与时间设置 | https://github.com/chendouzi111/moviepilot-agenttrust |
+| `AgentTrustGateway` | 微信直连网关版 | 1.1.0 | MP小程序直连版 | 直连标准版 + 阿里云 ESA 自动配置/免费 SSL 证书；支持定时自动站点签到与时间设置 | https://github.com/chendouzi111/moviepilot-agenttrust-gateway |
 | `OpenCodeFreeProxy` | 免费模型中转 | 2.0.1 | — | 本机 OpenCode 免费模型中转（OpenAI/Anthropic 兼容） | https://github.com/chendouzi111/moviepilot-opencode-free-proxy |
 
 ## 配套小程序仓库
